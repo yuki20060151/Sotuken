@@ -82,16 +82,14 @@ public class TopDownRigid : MonoBehaviour
         rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
     }
     void OnAttack(InputAction.CallbackContext context)
-    {   /*
-        RaycastHit[] hits = Physics.SphereCastAll(,,);
-        foreach (RaycastHit hit in hits)
+    {
+        if (Physics.SphereCast(transform.position + new Vector3(0, cc.height/2, 0), cc.radius*2, transform.forward, out RaycastHit hit, 2, layer, QueryTriggerInteraction.Ignore))
         {
-            if (hit.TryGetComponent<>(out IDamageable component))
+            if(hit.collider.TryGetComponent(out IDamageable damageable))
             {
-
+                damageable.Action();
             }
         }
-        */
     }
     #endregion
 

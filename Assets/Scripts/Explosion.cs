@@ -4,7 +4,7 @@ public class Explosion : MonoBehaviour
 {
     [SerializeField] float force;
 
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider collision)
     {
         if (collision.gameObject.TryGetComponent(out Rigidbody rb))
         {
