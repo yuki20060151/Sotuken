@@ -140,7 +140,8 @@ public class LocalMulti_SelectUI_Manager : MonoBehaviour
                 selectUIs[Array.IndexOf(players, player)].SetActive(false);
             }
             StartCoroutine(OnMoveRuleDisplay());
-            //決まったらプレイヤー情報を別のDontDestroyOnLoadクラスに送る
+            FindAnyObjectByType<EnterGameStage>().SetPlayerCount(4 - nullCount);
+            FindAnyObjectByType<GameSettingManager>().AddPlayerInfo(players);
         }
     }
     IEnumerator OnMoveRuleDisplay()

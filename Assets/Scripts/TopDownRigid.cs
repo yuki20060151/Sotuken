@@ -17,6 +17,8 @@ public class TopDownRigid : MonoBehaviour
     #endregion
 
     Rigidbody rb;
+    int health;
+    int winCount;
 
     #region PlayerMove
     PlayerInput input;
@@ -161,6 +163,15 @@ public class TopDownRigid : MonoBehaviour
     public void SetBodyRotation(float angle)
     {
         y = angle;
+    }
+
+    public void SetHealth(int damage)
+    {
+        health -= damage;
+    }
+    public void GainWinCount()
+    {
+        winCount++;
     }
 
     void OnDrawGizmosSelected()

@@ -1,12 +1,21 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
+//ここで管理するもの：ラウンド数, 毎試合勝利プレイヤー判定, ステージの抽選、呼出し
 public class GameSettingManager : MonoBehaviour
 {
     int gameRound;
+    PlayerInput[] playerInfos;
 
     void Awake()
     {
+        DontDestroyOnLoad(this);
         gameRound = 0;
+    }
+
+    public void AddPlayerInfo(PlayerInput[] infos)
+    {
+        playerInfos = infos;
     }
 
     public void SetRound(int value)
@@ -23,5 +32,15 @@ public class GameSettingManager : MonoBehaviour
         }
         gameRound += value;
         print($"ラウンド数{gameRound}");
+    }
+
+    public void CheckWinPlayer()
+    {
+        //順番にプレイヤーの勝利数を確認していく
+    }
+
+    public void SelectStage()
+    {
+
     }
 }
