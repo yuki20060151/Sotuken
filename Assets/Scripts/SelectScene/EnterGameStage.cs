@@ -1,10 +1,10 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class EnterGameStage : MonoBehaviour
 {
-    GameSettingManager gameSettingManager;
-
+    [SerializeField] Transform spawnPoint;
     [NonSerialized] public int playerCount;
     int maxPlayerCount;
 
@@ -14,14 +14,12 @@ public class EnterGameStage : MonoBehaviour
         maxPlayerCount = count;
     }
 
-    private void Awake()
-    {
-        gameSettingManager = FindAnyObjectByType<GameSettingManager>();
-    }
-
     private void OnTriggerEnter(Collider other)
     {
         playerCount++;
+        other.GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
+        other.GetComponent<PlayerInput>().DeactivateInput();
+        other.transform.position = spawnPoint.position;
         if (playerCount == maxPlayerCount)
         {
             print("‘Sˆõ“ü‚Á‚½");

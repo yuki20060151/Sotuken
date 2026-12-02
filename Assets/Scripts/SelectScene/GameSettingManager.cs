@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-//ここで管理するもの：ラウンド数, 毎試合勝利プレイヤー判定, ステージの抽選、呼出し
+//ここで管理するもの：ラウンド数, 毎試合勝利プレイヤー判定, ステージの抽選、呼出し, 各プレイヤーの配置
 public class GameSettingManager : MonoBehaviour
 {
     int gameRound;
@@ -42,5 +42,10 @@ public class GameSettingManager : MonoBehaviour
     public void SelectStage()
     {
 
+    }
+
+    public void PlayerControll()
+    {
+        //プレイヤーの操作の許可
     }
 }

@@ -59,7 +59,7 @@ public class TopDownRigid : MonoBehaviour
 
         cc = GetComponent<CapsuleCollider>();
 
-        cam = Camera.main.gameObject;
+        UpdateCamera();
 
         //anim = GetComponentInChildren<Animator>();
         //camAnim = cam.GetComponent<Animator>();
@@ -164,7 +164,6 @@ public class TopDownRigid : MonoBehaviour
     {
         y = angle;
     }
-
     public void SetHealth(int damage)
     {
         health -= damage;
@@ -172,6 +171,10 @@ public class TopDownRigid : MonoBehaviour
     public void GainWinCount()
     {
         winCount++;
+    }
+    public void UpdateCamera()
+    {
+        cam = Camera.main.gameObject;
     }
 
     void OnDrawGizmosSelected()
