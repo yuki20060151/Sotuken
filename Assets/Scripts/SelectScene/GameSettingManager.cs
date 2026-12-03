@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -5,7 +6,8 @@ using UnityEngine.InputSystem;
 public class GameSettingManager : MonoBehaviour
 {
     int gameRound;
-    PlayerInput[] playerInfos;
+    PlayerInput[] playerInputs;
+    Dictionary<PlayerInput, TopDownRigid> playerInfos;
 
     void Awake()
     {
@@ -15,7 +17,8 @@ public class GameSettingManager : MonoBehaviour
 
     public void AddPlayerInfo(PlayerInput[] infos)
     {
-        playerInfos = infos;
+        playerInputs = infos;
+        
     }
 
     public void SetRound(int value)
@@ -44,8 +47,13 @@ public class GameSettingManager : MonoBehaviour
 
     }
 
-    public void PlayerControll()
+    public void AllAllowPlayerControll()
     {
-        //ÉvÉåÉCÉÑÅ[ÇÃëÄçÏÇÃãñâ¬
+        foreach (PlayerInput player in playerInputs)
+        {
+            player.DeactivateInput();
+        }
     }
+
+    public void 
 }

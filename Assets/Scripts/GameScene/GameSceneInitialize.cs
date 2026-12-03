@@ -6,6 +6,6 @@ public class GameSceneInitialize : MonoBehaviour
     private void Awake()
     {
         gsm = FindAnyObjectByType<GameSettingManager>();
-        //gsm.
+        gsm.AllAllowPlayerControll();
     }
 }
