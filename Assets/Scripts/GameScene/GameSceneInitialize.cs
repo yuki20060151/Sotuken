@@ -7,5 +7,6 @@ public class GameSceneInitialize : MonoBehaviour
     {
         gsm = FindAnyObjectByType<GameSettingManager>();
         gsm.AllAllowPlayerControll();
+        gsm.PlayerSpawn();
     }
 }

@@ -20,7 +20,7 @@ public class TopDownRigid : MonoBehaviour
     int health;
     int winCount;
 
-    #region PlayerMove
+    #region ForPlayerMove
     PlayerInput input;
     InputAction move, jump, attack;
     InputActionMap playerMoveMap;
@@ -34,7 +34,7 @@ public class TopDownRigid : MonoBehaviour
     //Animator anim, camAnim;
     #endregion
 
-    #region PlayerSelect
+    #region ForPlayerSelect
     InputAction rotate;
     InputActionMap playerSelectMap;
     float y;
@@ -160,6 +160,7 @@ public class TopDownRigid : MonoBehaviour
     */
     #endregion
 
+    #region ForeignMethod
     public void SetBodyRotation(float angle)
     {
         y = angle;
@@ -176,6 +177,7 @@ public class TopDownRigid : MonoBehaviour
     {
         cam = Camera.main.gameObject;
     }
+    #endregion
 
     void OnDrawGizmosSelected()
     {

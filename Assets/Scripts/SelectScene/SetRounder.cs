@@ -4,22 +4,22 @@ public class SetRounder : MonoBehaviour, IDamageable
 {
     [SerializeField] bool roundUp = true;
 
-    GameSettingManager gameSettingManager;
+    GameSettingManager gsm;
 
     void Awake()
     {
-        gameSettingManager = FindAnyObjectByType<GameSettingManager>();
+        gsm = FindAnyObjectByType<GameSettingManager>();
     }
 
     public void Action()
     {
         if (roundUp)
         {
-            gameSettingManager.SetRound(1);
+            gsm.SetRound(1);
         }
         else
         {
-            gameSettingManager.SetRound(-1);
+            gsm.SetRound(-1);
         }
     }
 }

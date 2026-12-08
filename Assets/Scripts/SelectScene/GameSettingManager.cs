@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 public class GameSettingManager : MonoBehaviour
 {
     int gameRound;
-    PlayerInput[] playerInputs;
+    List<Transform> spawnPoints = new List<Transform>();
     Dictionary<PlayerInput, TopDownRigid> playerInfos;
 
     void Awake()
@@ -17,8 +17,10 @@ public class GameSettingManager : MonoBehaviour
 
     public void AddPlayerInfo(PlayerInput[] infos)
     {
-        playerInputs = infos;
-        
+        for (int i = 0; i < infos.Length; i++)
+        {
+            playerInfos.Add(infos[i], infos[i].GetComponent<TopDownRigid>()); 
+        }
     }
 
     public void SetRound(int value)
@@ -44,16 +46,53 @@ public class GameSettingManager : MonoBehaviour
 
     public void SelectStage()
     {
-
+        print("ステージ選ぶ");
     }
 
     public void AllAllowPlayerControll()
     {
-        foreach (PlayerInput player in playerInputs)
+        foreach (PlayerInput player in playerInfos.Keys)
         {
-            player.DeactivateInput();
+            player.ActivateInput();
         }
     }
 
-    public void 
+    public void UpdatePlayersCamera()
+    {
+        foreach (TopDownRigid player in playerInfos.Values)
+        {
+            player.UpdateCamera();
+        }
+    }
+
+    public void RegistSpawnPoint(Transform point)
+    {
+        spawnPoints.Add(point);
+    }
+
+    public void PlayerSpawn()
+    {
+        print("プレイヤーをランダム位置にスポーン");
+    }
+
+    List<T> PickUniqueByShuffle<T>(T[] source, int count)
+    {
+        if (source == null || source.Length == 0 || count <= 0)
+            return new List<T>();
+
+        int takeCount = Mathf.Min(count, source.Length);
+
+        // 元の配列を壊さないようにコピーを作成
+        List<T> pool = new List<T>(source);
+
+        // Fisher-Yates アルゴリズムでシャッフル
+        for (int i = pool.Count - 1; i > 0; i--)
+        {
+            int j = UnityEngine.Random.Range(0, i + 1);
+            (pool[i], pool[j]) = (pool[j], pool[i]);
+        }
+
+        // 必要な個数だけ切り出す
+        return pool.GetRange(0, takeCount);
+    }
 }

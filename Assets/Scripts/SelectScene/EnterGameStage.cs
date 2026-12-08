@@ -23,7 +23,7 @@ public class EnterGameStage : MonoBehaviour
         if (playerCount == maxPlayerCount)
         {
             print("‘Sˆõ“ü‚Á‚½");
-            FindAnyObjectByType<Loader>().OnLoad("GameScene");
+            FindAnyObjectByType<GameSettingManager>().SelectStage();
         }
     }
 }
