@@ -1,10 +1,13 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 //ここで管理するもの：ラウンド数, 毎試合勝利プレイヤー判定, ステージの抽選、呼出し, 各プレイヤーの配置
 public class GameSettingManager : MonoBehaviour
 {
+    [SerializeField] string[] scenesName;
+
     int gameRound;
     List<Transform> spawnPoints = new List<Transform>();
     Dictionary<PlayerInput, TopDownRigid> playerInfos;
@@ -19,7 +22,8 @@ public class GameSettingManager : MonoBehaviour
     {
         for (int i = 0; i < infos.Length; i++)
         {
-            playerInfos.Add(infos[i], infos[i].GetComponent<TopDownRigid>()); 
+            if (infos[i] == null) continue;
+            playerInfos.Add(infos[i], infos[i].GetComponent<TopDownRigid>());
         }
     }
 
@@ -47,6 +51,9 @@ public class GameSettingManager : MonoBehaviour
     public void SelectStage()
     {
         print("ステージ選ぶ");
+        string selectSceneName = scenesName[Random.Range(0,scenesName.Length)];
+        print(selectSceneName);
+        Loader.Instance.OnLoad(selectSceneName);
     }
 
     public void AllAllowPlayerControll()
