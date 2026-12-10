@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 
 //ここで管理するもの：ラウンド数, 毎試合勝利プレイヤー判定, ステージの抽選、呼出し, 各プレイヤーの配置
 public class GameSettingManager : MonoBehaviour
@@ -10,7 +9,7 @@ public class GameSettingManager : MonoBehaviour
 
     int gameRound;
     List<Transform> spawnPoints = new List<Transform>();
-    Dictionary<PlayerInput, TopDownRigid> playerInfos;
+    Dictionary<PlayerInput, TopDownRigid> playerInfos = new Dictionary<PlayerInput, TopDownRigid>();
 
     void Awake()
     {
@@ -72,6 +71,11 @@ public class GameSettingManager : MonoBehaviour
         }
     }
 
+    public void ResetSpawnPoint()
+    {
+        spawnPoints.Clear();
+    }
+
     public void RegistSpawnPoint(Transform point)
     {
         spawnPoints.Add(point);
@@ -80,26 +84,42 @@ public class GameSettingManager : MonoBehaviour
     public void PlayerSpawn()
     {
         print("プレイヤーをランダム位置にスポーン");
+
+        List<Transform> picked = PickUniqueByShuffle(spawnPoints, playerInfos.Count);
+
+        if (picked.Count < playerInfos.Count)
+        {
+            Debug.LogWarning($"スポーンポイントが不足しています。必要:{playerInfos.Count} / 実際:{picked.Count}");
+        }
+
+        int index = 0;
+        foreach (var pair in playerInfos)
+        {
+            if (index >= picked.Count) break;
+
+            TopDownRigid player = pair.Value;
+            Transform point = picked[index];
+
+            player.Teleport(point.position, point.rotation);
+
+            index++;
+        }
     }
 
-    List<T> PickUniqueByShuffle<T>(T[] source, int count)
+    private List<T> PickUniqueByShuffle<T>(IReadOnlyList<T> source, int count)
     {
-        if (source == null || source.Length == 0 || count <= 0)
+        if (source == null || source.Count == 0 || count <= 0)
             return new List<T>();
 
-        int takeCount = Mathf.Min(count, source.Length);
-
-        // 元の配列を壊さないようにコピーを作成
+        int takeCount = Mathf.Min(count, source.Count);
         List<T> pool = new List<T>(source);
 
-        // Fisher-Yates アルゴリズムでシャッフル
         for (int i = pool.Count - 1; i > 0; i--)
         {
-            int j = UnityEngine.Random.Range(0, i + 1);
+            int j = Random.Range(0, i + 1);
             (pool[i], pool[j]) = (pool[j], pool[i]);
         }
 
-        // 必要な個数だけ切り出す
         return pool.GetRange(0, takeCount);
     }
 }

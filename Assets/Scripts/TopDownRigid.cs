@@ -177,6 +177,20 @@ public class TopDownRigid : MonoBehaviour
     {
         cam = Camera.main.gameObject;
     }
+    public void Teleport(Vector3 position, Quaternion rotation)
+    {
+        // 速度をリセット(前のラウンドの慣性が残らないように)
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+
+        // Rigidbody と Transform の両方に反映
+        rb.position = position;
+        rb.rotation = rotation;
+        transform.SetPositionAndRotation(position, rotation);
+
+        // 選択画面用の回転値も合わせておく
+        y = rotation.eulerAngles.y;
+    }
     #endregion
 
     void OnDrawGizmosSelected()
