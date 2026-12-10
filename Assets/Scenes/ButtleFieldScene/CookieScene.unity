@@ -148,6 +148,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55bacd9b68cd2294eba84fbba409aa1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameSceneInitialize
+  spawnPoints:
+  - {fileID: 760069827}
+  - {fileID: 133332426}
+  - {fileID: 1988212020}
+  - {fileID: 742452117}
 --- !u!4 &22213069
 Transform:
   m_ObjectHideFlags: 0
@@ -172,7 +177,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 133332426}
-  - component: {fileID: 133332425}
   m_Layer: 0
   m_Name: SpawnPoint_1
   m_TagString: Untagged
@@ -180,18 +184,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &133332425
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 133332424}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a6f73869c212b9469d80543c5e77fe7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpawnPointRegister
 --- !u!4 &133332426
 Transform:
   m_ObjectHideFlags: 0
@@ -455,7 +447,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 742452117}
-  - component: {fileID: 742452116}
   m_Layer: 0
   m_Name: SpawnPoint_3
   m_TagString: Untagged
@@ -463,18 +454,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &742452116
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 742452115}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a6f73869c212b9469d80543c5e77fe7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpawnPointRegister
 --- !u!4 &742452117
 Transform:
   m_ObjectHideFlags: 0
@@ -499,7 +478,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 760069827}
-  - component: {fileID: 760069828}
   m_Layer: 0
   m_Name: SpawnPoint
   m_TagString: Untagged
@@ -522,18 +500,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &760069828
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 760069826}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a6f73869c212b9469d80543c5e77fe7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpawnPointRegister
 --- !u!1 &1988212018
 GameObject:
   m_ObjectHideFlags: 0
@@ -543,7 +509,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1988212020}
-  - component: {fileID: 1988212019}
   m_Layer: 0
   m_Name: SpawnPoint_2
   m_TagString: Untagged
@@ -551,18 +516,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1988212019
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1988212018}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a6f73869c212b9469d80543c5e77fe7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpawnPointRegister
 --- !u!4 &1988212020
 Transform:
   m_ObjectHideFlags: 0

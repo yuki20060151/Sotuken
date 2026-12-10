@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-//ここで管理するもの：ラウンド数, 毎試合勝利プレイヤー判定, ステージの抽選、呼出し, 各プレイヤーの配置
 public class GameSettingManager : MonoBehaviour
 {
     [SerializeField] string[] scenesName;
@@ -28,29 +27,34 @@ public class GameSettingManager : MonoBehaviour
 
     public void SetRound(int value)
     {
-        if(gameRound + value < 1)
+        if (gameRound + value < 1)
         {
-            print($"これ以上は下げられない");
+            print($"DownRimit");
             return;
         }
-        if(gameRound + value > 20)
+        if (gameRound + value > 20)
         {
-            print($"これ以上は上げられない");
+            print($"UpRimit");
             return;
         }
         gameRound += value;
-        print($"ラウンド数{gameRound}");
+        print($"CurrentRound:{gameRound}");
     }
 
     public void CheckWinPlayer()
     {
-        //順番にプレイヤーの勝利数を確認していく
+        //CheckWinnerPlayer
+    }
+
+    public void DrawResult()
+    {
+        //DrawResult
     }
 
     public void SelectStage()
     {
-        print("ステージ選ぶ");
-        string selectSceneName = scenesName[Random.Range(0,scenesName.Length)];
+        print("StageSelect");
+        string selectSceneName = scenesName[Random.Range(0, scenesName.Length)];
         print(selectSceneName);
         Loader.Instance.OnLoad(selectSceneName);
     }
@@ -76,20 +80,21 @@ public class GameSettingManager : MonoBehaviour
         spawnPoints.Clear();
     }
 
-    public void RegistSpawnPoint(Transform point)
+    public void RegistSpawnPoint(Transform[] points)
     {
-        spawnPoints.Add(point);
+        foreach (Transform point in points)
+            spawnPoints.Add(point);
     }
 
     public void PlayerSpawn()
     {
-        print("プレイヤーをランダム位置にスポーン");
+        print("SpawnPlayer");
 
-        List<Transform> picked = PickUniqueByShuffle(spawnPoints, playerInfos.Count);
+        List<Transform> picked = PickAndShuffle(spawnPoints, playerInfos.Count);
 
         if (picked.Count < playerInfos.Count)
         {
-            Debug.LogWarning($"スポーンポイントが不足しています。必要:{playerInfos.Count} / 実際:{picked.Count}");
+            Debug.LogWarning($"Not enough Spawnpoint  PlayerCount:{playerInfos.Count} / SpawnPointCount:{picked.Count}");
         }
 
         int index = 0;
@@ -106,20 +111,24 @@ public class GameSettingManager : MonoBehaviour
         }
     }
 
-    private List<T> PickUniqueByShuffle<T>(IReadOnlyList<T> source, int count)
+    List<Transform> PickAndShuffle(List<Transform> spawnSources, int selectCount)
     {
-        if (source == null || source.Count == 0 || count <= 0)
-            return new List<T>();
+        if (spawnSources == null || spawnSources.Count == 0 || selectCount <= 0)
+            return new List<Transform>();
 
-        int takeCount = Mathf.Min(count, source.Count);
-        List<T> pool = new List<T>(source);
+        int takeCount = Mathf.Min(selectCount, spawnSources.Count);
 
+        //Make Instance
+        List<Transform> pool = new List<Transform>(spawnSources);
+
+        //Shuffle
         for (int i = pool.Count - 1; i > 0; i--)
         {
             int j = Random.Range(0, i + 1);
             (pool[i], pool[j]) = (pool[j], pool[i]);
         }
 
+        //Return Instance
         return pool.GetRange(0, takeCount);
     }
 }
