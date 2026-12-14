@@ -3,9 +3,11 @@ using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(CapsuleCollider))]
 [RequireComponent(typeof(Rigidbody))]
-public class TopDownRigid : MonoBehaviour
+public class TopDownRigid : MonoBehaviour, IDamageable
 {
     #region Inspector
+    [SerializeField] int power;
+
     [Header("MoveConfig")]
     [SerializeField] float moveSpeed = 3;
     [SerializeField] float maxMoveSpeed;
@@ -13,7 +15,8 @@ public class TopDownRigid : MonoBehaviour
     [SerializeField] float jumpForce = 5;
 
     [Header("GroundLayerConfig")]
-    [SerializeField] LayerMask layer;
+    [SerializeField] LayerMask jumpLayer;
+    [SerializeField] LayerMask attackLayer;
     #endregion
 
     Rigidbody rb;
@@ -79,17 +82,17 @@ public class TopDownRigid : MonoBehaviour
     //PlayerInputAction
     void OnJump(InputAction.CallbackContext context)
     {
-        if (!Physics.CheckSphere(transform.position + new Vector3(0, cc.radius - 0.01f, 0), cc.radius, layer, QueryTriggerInteraction.Ignore)) return;
+        if (!Physics.CheckSphere(transform.position + new Vector3(0, cc.radius - 0.01f, 0), cc.radius, jumpLayer, QueryTriggerInteraction.Ignore)) return;
         //verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * -gravity);
         rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
     }
     void OnAttack(InputAction.CallbackContext context)
     {
-        if (Physics.SphereCast(transform.position + new Vector3(0, cc.height/2, 0), cc.radius*2, transform.forward, out RaycastHit hit, 2, layer, QueryTriggerInteraction.Ignore))
+        if (Physics.SphereCast(transform.position + new Vector3(0, cc.height/2, 0), cc.radius*2, transform.forward, out RaycastHit hit, 2, attackLayer, QueryTriggerInteraction.Ignore))
         {
             if(hit.collider.TryGetComponent(out IDamageable damageable))
             {
-                damageable.Action();
+                damageable.DamageAction(gameObject, power);
             }
         }
     }
@@ -191,12 +194,18 @@ public class TopDownRigid : MonoBehaviour
         // 選択画面用の回転値も合わせておく
         y = rotation.eulerAngles.y;
     }
+    public void DamageAction(GameObject objInfo, int power)
+    {
+        Vector3 impactDirection = transform.position - objInfo.transform.position;
+        impactDirection += new Vector3(0, 0.2f, 0);
+        rb.AddForce(impactDirection.normalized * power, ForceMode.Impulse);
+    }
     #endregion
 
     void OnDrawGizmosSelected()
     {
         if (cc == null) return;
-        Gizmos.color = Physics.CheckSphere(transform.position + new Vector3(0, cc.radius - 0.01f, 0), cc.radius, layer, QueryTriggerInteraction.Ignore) ? Color.green : Color.red;
+        Gizmos.color = Physics.CheckSphere(transform.position + new Vector3(0, cc.radius - 0.01f, 0), cc.radius, jumpLayer, QueryTriggerInteraction.Ignore) ? Color.green : Color.red;
         Gizmos.DrawWireSphere(transform.position + new Vector3(0, cc.radius, 0), cc.radius);
     }
 }

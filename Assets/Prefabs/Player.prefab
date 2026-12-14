@@ -128,15 +128,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dc2e274ae4afdb4ca3e9d6fed769fe3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TopDownRigid
+  power: 10
   moveSpeed: 200
-  maxMoveSpeed: 0
+  acceleration: 10
   bodyRotationSpeed: 10
-  jumpHeight: 2
-  gravity: 9.81
-  terminalVelocity: 50
-  layer:
+  jumpForce: 5
+  jumpLayer:
     serializedVersion: 2
     m_Bits: 1
+  attackLayer:
+    serializedVersion: 2
+    m_Bits: 8
 --- !u!1001 &9176037612462193664
 PrefabInstance:
   m_ObjectHideFlags: 0

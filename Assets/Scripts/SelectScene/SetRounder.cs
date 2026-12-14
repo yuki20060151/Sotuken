@@ -11,7 +11,7 @@ public class SetRounder : MonoBehaviour, IDamageable
         gsm = FindAnyObjectByType<GameSettingManager>();
     }
 
-    public void Action()
+    public void DamageAction(GameObject objInfo, int power)
     {
         if (roundUp)
         {

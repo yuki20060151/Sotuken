@@ -1,4 +1,6 @@
+using UnityEngine;
+
 interface IDamageable
 {
-    void Action();
+    void DamageAction(GameObject objInfo, int power);
 }
