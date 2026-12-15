@@ -131,10 +131,7 @@ public class TopDownRigid : MonoBehaviour, IDamageable
     }
     void Move()
     {
-        float x = moveDir.x * moveSpeed * Time.fixedDeltaTime;
-        float y = rb.linearVelocity.y;
-        float z = moveDir.z * moveSpeed * Time.fixedDeltaTime;
-        rb.linearVelocity = new Vector3(x, y, z);
+        rb.AddForce(moveDir * moveSpeed, ForceMode.Force);
     }
     void RotationBody()
     {
@@ -197,7 +194,8 @@ public class TopDownRigid : MonoBehaviour, IDamageable
     public void DamageAction(GameObject objInfo, int power)
     {
         Vector3 impactDirection = transform.position - objInfo.transform.position;
-        impactDirection += new Vector3(0, 0.2f, 0);
+        impactDirection += new Vector3(0, 0.4f, 0);
+        rb.linearVelocity = Vector3.zero;
         rb.AddForce(impactDirection.normalized * power, ForceMode.Impulse);
     }
     #endregion
