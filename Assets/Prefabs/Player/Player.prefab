@@ -129,8 +129,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TopDownRigid
   power: 10
-  moveSpeed: 10
-  maxMoveSpeed: 0
+  attackCoolTime: 0
+  moveSpeed: 5
   bodyRotationSpeed: 10
   jumpForce: 5
   jumpLayer:

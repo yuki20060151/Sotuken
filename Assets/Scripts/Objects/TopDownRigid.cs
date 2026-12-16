@@ -7,10 +7,10 @@ public class TopDownRigid : MonoBehaviour, IDamageable
 {
     #region Inspector
     [SerializeField] int power;
+    [SerializeField] float attackCoolTime;
 
     [Header("MoveConfig")]
     [SerializeField] float moveSpeed = 3;
-    [SerializeField] float maxMoveSpeed;
     [SerializeField] float bodyRotationSpeed = 10;
     [SerializeField] float jumpForce = 5;
 
@@ -23,6 +23,8 @@ public class TopDownRigid : MonoBehaviour, IDamageable
     int health;
     int winCount;
 
+    bool inAir;
+
     #region ForPlayerMove
     PlayerInput input;
     InputAction move, jump, attack;
@@ -30,10 +32,6 @@ public class TopDownRigid : MonoBehaviour, IDamageable
     CapsuleCollider cc;
     GameObject cam;
     Vector3 moveDir;
-    float currentMoveSpeed;
-    float verticalVelocity;
-    float attackCoolTime;
-    float maxCoolTime;
     //Animator anim, camAnim;
     #endregion
 
@@ -82,7 +80,7 @@ public class TopDownRigid : MonoBehaviour, IDamageable
     //PlayerInputAction
     void OnJump(InputAction.CallbackContext context)
     {
-        if (!Physics.CheckSphere(transform.position + new Vector3(0, cc.radius - 0.01f, 0), cc.radius, jumpLayer, QueryTriggerInteraction.Ignore)) return;
+        if (inAir) return;
         //verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * -gravity);
         rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
     }
@@ -102,6 +100,7 @@ public class TopDownRigid : MonoBehaviour, IDamageable
     {
         if (input.currentActionMap == playerMoveMap)
         {
+            InAirCheck();
             GetCameraDirection();
             RotationBody(); //ボディの回転
             //SetAnimation();
@@ -122,16 +121,31 @@ public class TopDownRigid : MonoBehaviour, IDamageable
     }
 
     #region Calculation
+    void InAirCheck()
+    {
+        inAir = !Physics.CheckSphere(transform.position + new Vector3(0, cc.radius - 0.01f, 0), cc.radius, jumpLayer, QueryTriggerInteraction.Ignore);
+    }
     void GetCameraDirection()
     {
         Vector3 camForward = cam.transform.forward; camForward.y = 0f; camForward.Normalize();
         Vector3 camRight = cam.transform.right; camRight.y = 0f; camRight.Normalize();
         Vector2 input_Move = move.ReadValue<Vector2>();
         moveDir = camForward * input_Move.y + camRight * input_Move.x;
+        moveDir.Normalize();
     }
     void Move()
     {
-        rb.AddForce(moveDir * moveSpeed, ForceMode.Force);
+        if(!inAir)
+        {
+            float x = moveDir.x * moveSpeed;
+            float y = rb.linearVelocity.y;
+            float z = moveDir.z * moveSpeed;
+            rb.linearVelocity = new Vector3(x, y, z);
+        }
+        else
+        {
+            rb.AddForce(moveDir * moveSpeed, ForceMode.Force);
+        }
     }
     void RotationBody()
     {
